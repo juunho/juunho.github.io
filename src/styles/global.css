@@ -308,7 +308,8 @@ a.underline-grow:hover {
   color: inherit;
 }
 
-.prose p {
+/* :where 로 우선순위를 낮춰야 위의 문단 간격(.prose > * + *)이 살아 있습니다 */
+:where(.prose) p {
   margin: 0;
 }
 
