@@ -111,7 +111,41 @@ const site = defineCollection({
     headline_accent: z.string(),
     bio: z.string(),
     description: z.string(),
+    /** 프로필 사진 경로(/uploads/…). 비우면 이니셜이 대신 나옵니다. */
+    photo: z.string().optional(),
+    /** 홈 소개 옆 "What I work on" 목록. */
+    focus: z.array(z.string()).default([]),
+    /** 홈 왼쪽 News. 적은 순서대로 나옵니다. */
+    news: z
+      .array(z.object({ date: z.coerce.string(), text: z.string() }))
+      .default([]),
     social: z
+      .array(z.object({ label: z.string(), href: z.string() }))
+      .default([]),
+  }),
+});
+
+/** 논문. src/content/publications.yaml — `publications:` 아래 목록, 적은 순서대로. */
+const publications = defineCollection({
+  loader: file('./src/content/publications.yaml', {
+    parser: (text) => {
+      const doc = parseYaml(text) as { publications?: unknown } | null;
+      const list = doc?.publications;
+      if (!Array.isArray(list)) return [];
+      return list.map((entry, i) => ({
+        id: String(i).padStart(3, '0'),
+        ...(entry as Record<string, unknown>),
+      }));
+    },
+  }),
+  schema: z.object({
+    title: z.string(),
+    authors: z.string(),
+    /** authors 안에서 굵게 표시할 본인 이름. */
+    me: z.string().optional(),
+    venue: z.string(),
+    tags: z.array(z.string()).default([]),
+    links: z
       .array(z.object({ label: z.string(), href: z.string() }))
       .default([]),
   }),
@@ -125,4 +159,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, work, links, site, pages };
+export const collections = { posts, work, links, site, publications, pages };

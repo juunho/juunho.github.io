@@ -6,17 +6,17 @@
 
 export const SITE = {
   url: 'https://juunho.github.io',
-  title: 'juunho',
+  title: 'Junho Bae',
   /** 사이트 UI 언어. 글은 frontmatter 의 lang 으로 따로 지정할 수 있습니다. */
   lang: 'en',
-  author: 'juunho',
+  author: 'Junho Bae',
   email: 'juunho.bae@gmail.com',
 } as const;
 
 export const NAV = [
-  { href: '/', label: 'Home' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#publications', label: 'Publications' },
   { href: '/writing/', label: 'Writing' },
-  { href: '/tags/', label: 'Tags' },
   { href: '/about/', label: 'About' },
   { href: '/search/', label: 'Search' },
 ] as const;

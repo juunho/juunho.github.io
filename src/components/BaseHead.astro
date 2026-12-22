@@ -31,8 +31,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 
-<Font cssVariable="--font-display" preload />
-<Font cssVariable="--font-body" preload />
+{/*
+  한글은 폰트가 100여 조각으로 나뉘어 옵니다. preload 를 통째로 켜면 그걸
+  전부 미리 받으므로, 첫 화면에 늘 쓰이는 영문 400 만 지정합니다.
+*/}
+<Font cssVariable="--font-body" preload={[{ subset: 'latin', weight: '400' }]} />
 <Font cssVariable="--font-mono" />
 
 <meta property="og:type" content={type} />

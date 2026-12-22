@@ -29,6 +29,7 @@
 #
 # 지금 필수인 항목
 #   사이트 문구  headline_top, headline_accent, bio, description
+#   논문        title, authors, venue
 #   글          title, date
 #   해온 일     title, kind, period, order, summary
 #   북마크      title, date, url, source
@@ -69,13 +70,13 @@ collections:
               name: headline_top,
               label: 헤드라인 첫 줄,
               widget: string,
-              hint: '예: Hi, I''m Juunho.',
+              hint: '예: Hi, I''m Junho.',
             }
           - {
               name: headline_accent,
               label: 헤드라인 둘째 줄,
               widget: string,
-              hint: '강조색으로 표시됩니다. 예: I put LLMs to work.',
+              hint: '강조색으로 표시됩니다. 예: I like building agents that get used.',
             }
           - {
               name: bio,
@@ -89,6 +90,27 @@ collections:
               widget: text,
               hint: '검색 결과와 링크 미리보기, RSS 에 쓰입니다. 160자 안팎.',
             }
+          - {
+              name: photo,
+              label: 프로필 사진,
+              widget: image,
+              required: false,
+              hint: '정사각형에 가까운 사진. 비우면 이니셜이 나옵니다.',
+            }
+          - {
+              name: focus,
+              label: What I work on,
+              widget: list,
+              field: { name: item, label: 항목, widget: string },
+            }
+          - name: news
+            label: News
+            widget: list
+            summary: '{{fields.date}} — {{fields.text}}'
+            hint: '적은 순서대로 나옵니다. 최신을 위에 두세요.'
+            fields:
+              - { name: date, label: 시기, widget: string, hint: '예: Mar 2026' }
+              - { name: text, label: 내용, widget: text }
           - name: social
             label: 링크
             widget: list
@@ -107,6 +129,39 @@ collections:
         fields:
           - { name: title, label: 제목, widget: string }
           - { name: body, label: 본문, widget: markdown }
+
+  # ── 논문 ─────────────────────────────────────────────────────
+  - name: publications
+    label: 논문
+    files:
+      - name: publications
+        label: 논문 목록
+        file: src/content/publications.yaml
+        fields:
+          - name: publications
+            label: 논문
+            label_singular: 논문
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - { name: title, label: 제목, widget: string }
+              - { name: authors, label: 저자, widget: string }
+              - {
+                  name: me,
+                  label: 본인 이름,
+                  widget: string,
+                  required: false,
+                  hint: '저자 칸에 적은 표기 그대로. 굵게 표시됩니다.',
+                }
+              - { name: venue, label: 게재지, widget: string }
+              - { name: tags, label: 태그, widget: list, default: [], required: false }
+              - name: links
+                label: 링크
+                widget: list
+                required: false
+                fields:
+                  - { name: label, label: 표시할 문구, widget: string }
+                  - { name: href, label: 주소, widget: string }
 
   # ── 여기에 직접 쓰는 글 ──────────────────────────────────────
   - name: posts

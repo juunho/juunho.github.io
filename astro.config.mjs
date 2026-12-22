@@ -14,17 +14,9 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Hahmlet',
-      cssVariable: '--font-display',
-      weights: [400, 600, 800],
-      subsets: ['latin', 'korean'],
-      fallbacks: ['Georgia', 'serif'],
-    },
-    {
-      provider: fontProviders.google(),
       name: 'IBM Plex Sans KR',
       cssVariable: '--font-body',
-      weights: [400, 500, 600],
+      weights: [400, 500, 600, 700],
       subsets: ['latin', 'korean'],
       fallbacks: ['system-ui', 'sans-serif'],
     },

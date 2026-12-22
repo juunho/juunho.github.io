@@ -11,15 +11,15 @@ const external = entries.length - internal;
 
 <Base
   title="Writing"
-  description="Posts by juunho — written here and elsewhere."
+  description="Posts by Junho Bae — written here and elsewhere."
 >
   <div class="page page--narrow">
     <header class="head">
       <h1 class="display">Writing</h1>
       <p class="note">
-        {count(internal, 'post')} here, {external} elsewhere.
+        {count(internal, 'post')} here, {external} elsewhere.{' '}
         <span class="arrow" aria-hidden="true">↗</span> marks a link that
-        leaves this site.
+        leaves this site. <a href="/tags/">Browse by tag</a>
       </p>
     </header>
 
@@ -49,7 +49,11 @@ const external = entries.length - internal;
     max-width: 46ch;
   }
 
-  .arrow {
+  .arrow,
+  .note a {
     color: var(--acc);
+  }
+  .note a:hover {
+    text-decoration: underline;
   }
 </style>

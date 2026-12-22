@@ -176,7 +176,8 @@ link:                    # 선택
 
 화면에 보이는 문구는 어드민의 **사이트 문구** 에서 고칩니다. 파일로는:
 
-- `src/content/site.yaml` — 홈 헤드라인 두 줄, 소개 문단, 링크 미리보기용 한 줄, 연락처 링크
+- `src/content/site.yaml` — 홈 헤드라인 두 줄, 소개 문단, 프로필 사진, What I work on, News, 링크 미리보기용 한 줄, 연락처 링크
+- `src/content/publications.yaml` — 논문 목록
 - `src/content/pages/about.md` — About 페이지 본문 (마크다운)
 
 구조에 관한 것(주소, 사이트 제목, 네비게이션, UI 언어)은 `src/consts.ts` 에 있습니다.
