@@ -19,7 +19,7 @@ npm run preview    # 빌드 결과를 그대로 확인
 
 ## 어드민
 
-<https://juunho.github.io/admin/> — 폼으로 글을 쓰고 이력·북마크를 고칩니다.
+<https://juunho.github.io/admin/> — 폼으로 글을 쓰고 북마크·사이트 문구를 고칩니다.
 [Sveltia CMS](https://github.com/sveltia/sveltia-cms) 를 씁니다.
 저장하면 이 저장소에 커밋되고, Actions 가 빌드해서 배포합니다 (1~2분).
 
@@ -152,32 +152,12 @@ links:
 동일하고, 외부 글에만 오른쪽에 `↗ 출처` 가 붙습니다. 태그 아카이브와 RSS 에도
 함께 들어갑니다.
 
-## 이력 고치기
-
-`src/content/work/` 의 `.md` 파일 하나가 홈의 "해온 일" 한 줄입니다.
-본문은 쓰지 않고 프론트매터만 씁니다.
-
-```markdown
----
-title: FAQ 검색 파이프라인
-kind: Retrieval          # 제목 옆에 작게 붙는 분류
-period: 2025 — 현재       # 왼쪽 기간 컬럼
-order: 40                # 큰 값이 위로
-summary: >-
-  두 줄 정도의 설명.
-stack: [Python, FAISS, Triton]
-link:                    # 선택
-  href: /posts/some-post/
-  label: 관련 글
----
-```
-
 ## 사이트 설정
 
 화면에 보이는 문구는 어드민의 **사이트 문구** 에서 고칩니다. 파일로는:
 
-- `src/content/site.yaml` — 홈 헤드라인 두 줄, 소개 문단, 프로필 사진, What I work on, News, 링크 미리보기용 한 줄, 연락처 링크
-- `src/content/publications.yaml` — 논문 목록
+- `src/content/site.yaml` — 홈 헤드라인 두 줄, 소개 문단, 프로필 사진, 링크 미리보기용 한 줄, 연락처 링크
+- `src/content/publications.yaml` — 논문 목록 (About 에 실립니다)
 - `src/content/pages/about.md` — About 페이지 본문 (마크다운)
 
 구조에 관한 것(주소, 사이트 제목, 네비게이션, UI 언어)은 `src/consts.ts` 에 있습니다.
@@ -204,16 +184,15 @@ link:                    # 선택
 ```
 src/
   consts.ts            사이트 전역 설정
-  content.config.ts    posts / work / links 스키마
+  content.config.ts    posts / links / site / publications / pages 스키마
   content/
     posts/             여기에 쓴 글 (.md)
-    work/              이력 (.md, 프론트매터만)
     links.yaml         다른 데 쓴 글
   lib/
     writing.ts         내부·외부 글을 한 스트림으로 합치는 로직
     katex.ts           빌드 타임 수식 렌더링
   layouts/             Base, Post
-  components/          Header, Footer, WritingList, WorkList, …
+  components/          Header, Footer, Profile, WritingList, …
   pages/               홈, /writing, /tags, /about, /search, rss.xml
   styles/global.css    색 토큰과 타이포
 ```

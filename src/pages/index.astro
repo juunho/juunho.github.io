@@ -1,159 +1,186 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Profile from '../components/Profile.astro';
-import PublicationList from '../components/PublicationList.astro';
-import WorkList from '../components/WorkList.astro';
-import WritingList from '../components/WritingList.astro';
-import { getWriting } from '../lib/writing';
-import { getSiteCopy } from '../lib/site';
+import { formatDate, getWriting, getWritingByTag, tagHref } from '../lib/writing';
 import { HOME_WRITING_LIMIT } from '../consts';
 
-const copy = await getSiteCopy();
-const work = await getCollection('work');
-const publications = await getCollection('publications');
-const writing = (await getWriting()).slice(0, HOME_WRITING_LIMIT);
-// 비어 있는 섹션은 아예 그리지 않습니다.
+const all = await getWriting();
+const entries = all.slice(0, HOME_WRITING_LIMIT);
+const topics = [...(await getWritingByTag()).entries()];
 ---
 
 <Base>
-  <div class="page">
-    <div class="intro">
-      <Profile />
-      <div class="about">
-        <h1 class="display">{copy.headline_top}</h1>
-        <p class="tagline">{copy.headline_accent}</p>
-        <p class="bio">{copy.bio}</p>
-        {
-          copy.focus.length > 0 && (
-            <>
-              <h2>What I work on</h2>
-              <ul>
-                {copy.focus.map((item) => (
-                  <li>{item}</li>
+  <div class="page home">
+    <aside class="profile"><Profile /></aside>
+
+    <section class="feed" aria-labelledby="latest">
+      <h2 class="section-title" id="latest">Latest writing</h2>
+      {
+        entries.map((entry) => (
+          <article>
+            <p class="meta">
+              <time datetime={entry.date.toISOString()}>
+                {formatDate(entry.date)}
+              </time>
+              {entry.external && <span>on {entry.source} ↗</span>}
+            </p>
+            <h3>
+              <a
+                href={entry.href}
+                target={entry.external ? '_blank' : undefined}
+                rel={entry.external ? 'noopener noreferrer' : undefined}
+              >
+                {entry.title}
+              </a>
+            </h3>
+            {entry.description && <p class="desc">{entry.description}</p>}
+            {entry.tags.length > 0 && (
+              <ul class="badges">
+                {entry.tags.map((tag) => (
+                  <li>
+                    <a class="badge" href={tagHref(tag)}>
+                      {tag}
+                    </a>
+                  </li>
                 ))}
               </ul>
-            </>
-          )
-        }
-        <a class="pill" href="/about/">More about me</a>
-      </div>
-    </div>
-
-    {
-      work.length > 0 && (
-        <section id="work">
-          <h2 class="section-title">Work</h2>
-          <WorkList entries={work} />
-        </section>
-      )
-    }
-
-    {
-      publications.length > 0 && (
-        <section id="publications">
-          <h2 class="section-title">Publications</h2>
-          <PublicationList entries={publications} />
-        </section>
-      )
-    }
-
-    {
-      writing.length > 0 && (
-        <section id="writing">
-          <h2 class="section-title">Writing</h2>
-          <WritingList entries={writing} />
-          <a class="pill more" href="/writing/">
-            All writing
+            )}
+          </article>
+        ))
+      }
+      {
+        all.length > entries.length && (
+          <a class="pill" href="/writing/">
+            All {all.length} posts
           </a>
-        </section>
+        )
+      }
+    </section>
+
+    {
+      topics.length > 0 && (
+        <nav class="topics" aria-labelledby="topics">
+          <h2 id="topics">Topics</h2>
+          <ul>
+            {topics.map(([tag, posts]) => (
+              <li>
+                <a href={tagHref(tag)}>
+                  {tag} <span>{posts.length}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )
     }
   </div>
 </Base>
 
 <style>
-  .intro {
+  .home {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
     grid-template-areas:
-      'portrait about'
-      'news about';
+      'profile feed'
+      'topics feed';
     grid-template-rows: auto 1fr;
-    gap: 2.5rem 4rem;
-    padding: 4.5rem 0 1rem;
+    gap: 2.5rem 5rem;
+    padding-top: 4rem;
+  }
+  .profile {
+    grid-area: profile;
+  }
+  .feed {
+    grid-area: feed;
+  }
+  .topics {
+    grid-area: topics;
   }
 
-  .about {
-    grid-area: about;
+  .section-title {
+    margin-bottom: 0.5rem;
   }
 
-  h1 {
-    font-size: 2.75rem;
+  article {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  article:last-of-type {
+    border-bottom: 0;
   }
 
-  .tagline {
-    margin: 0.5rem 0 0;
-    color: var(--acc);
-    font-size: 1.375rem;
-    font-weight: 500;
+  .meta {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.844rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    margin: 0.375rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
     line-height: 1.4;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  h3 a {
+    transition: color 0.2s ease;
+  }
+  h3 a:hover {
+    color: var(--acc);
   }
 
-  .bio {
-    margin: 1.75rem 0 0;
+  .desc {
+    margin: 0.625rem 0 0;
     max-width: 62ch;
-    font-size: 1.063rem;
+    color: var(--dim);
+    font-size: 1rem;
     line-height: 1.75;
   }
 
-  .about h2 {
-    margin: 2.25rem 0 0.5rem;
-    font-size: 1.125rem;
-    font-weight: 700;
+  .badges {
+    margin-top: 1rem;
   }
 
-  .about ul {
-    margin: 0 0 1.75rem;
-    padding-left: 1.125rem;
-    color: var(--dim);
+  .topics h2 {
+    margin: 0 0 0.5rem;
     font-size: 1rem;
+    font-weight: 700;
   }
-  .about li {
-    padding: 0.25rem 0;
+  .topics ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  .about li::marker {
+  .topics a {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--dim);
+    font-size: 0.906rem;
+    transition: color 0.2s ease;
+  }
+  .topics a:hover {
     color: var(--acc);
   }
 
-  section {
-    margin-top: 5rem;
-  }
-
-  .pill {
-    display: inline-block;
-  }
-  .more {
-    margin-top: 1.75rem;
-  }
-
-  @media (max-width: 48rem) {
-    .intro {
+  @media (max-width: 52rem) {
+    .home {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'portrait' 'about' 'news';
+      grid-template-areas: 'profile' 'feed' 'topics';
       grid-template-rows: none;
-      gap: 2.25rem;
-      padding-top: 2.5rem;
+      gap: 2.5rem;
+      padding-top: 2rem;
     }
-    h1 {
-      font-size: 2.25rem;
+    article {
+      padding: 1.5rem 0;
     }
-    .tagline {
-      font-size: 1.188rem;
-    }
-    section {
-      margin-top: 3.5rem;
+    h3 {
+      font-size: 1.25rem;
     }
   }
 </style>

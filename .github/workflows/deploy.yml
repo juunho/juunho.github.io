@@ -79,7 +79,7 @@ jobs:
             }
 
             const names = (config?.collections ?? []).map((c) => c.name);
-            for (const required of ['posts', 'work', 'links']) {
+            for (const required of ['posts', 'links']) {
               if (!names.includes(required)) {
                 console.log('::error::어드민 config.yml 에 \'' + required + '\' 컬렉션이 없습니다.');
                 process.exit(1);

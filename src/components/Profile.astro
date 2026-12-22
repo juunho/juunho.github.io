@@ -2,7 +2,8 @@
 import { SITE } from '../consts';
 import { getSiteCopy } from '../lib/site';
 
-const { photo, social, news } = await getSiteCopy();
+const copy = await getSiteCopy();
+const { photo, social } = copy;
 
 const initials = SITE.author
   .split(' ')
@@ -27,16 +28,21 @@ function iconFor(href: string): string {
 }
 ---
 
-<div class="portrait">
+<div class="profile">
   {
     photo ? (
-      <img src={photo} alt={SITE.author} width="240" height="240" />
+      <img src={photo} alt={SITE.author} width="112" height="112" />
     ) : (
       <span class="initials" aria-hidden="true">
         {initials}
       </span>
     )
   }
+  <div>
+    <h1>{copy.headline_top}</h1>
+    <p class="tagline">{copy.headline_accent}</p>
+  </div>
+  <p class="bio">{copy.bio}</p>
   <ul class="social">
     {
       social.map(({ href, label }) => (
@@ -67,35 +73,16 @@ function iconFor(href: string): string {
   </ul>
 </div>
 
-{
-  news.length > 0 && (
-    <section class="news">
-      <h2>News</h2>
-      <ul>
-        {news.map((item) => (
-          <li>
-            <span class="date">{item.date}</span>
-            <span>{item.text}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
 <style>
-  .portrait {
-    grid-area: portrait;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
+  .profile {
+    display: grid;
+    gap: 1.25rem;
   }
 
   img,
   .initials {
-    width: 15rem;
-    height: 15rem;
+    width: 7rem;
+    height: 7rem;
     border-radius: 50%;
   }
   img {
@@ -106,20 +93,41 @@ function iconFor(href: string): string {
     place-items: center;
     background: var(--chip);
     color: var(--acc);
-    font-size: 4.5rem;
+    font-size: 2.125rem;
     font-weight: 700;
     letter-spacing: -0.03em;
   }
 
-  ul {
+  h1 {
     margin: 0;
-    padding: 0;
-    list-style: none;
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .tagline {
+    text-wrap: balance;
+    margin: 0.25rem 0 0;
+    color: var(--acc);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .bio {
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.938rem;
+    line-height: 1.7;
   }
 
   .social {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
   .social a {
     display: grid;
@@ -136,41 +144,24 @@ function iconFor(href: string): string {
     color: var(--paper);
   }
 
-  .news {
-    grid-area: news;
-  }
-  h2 {
-    margin: 0 0 0.375rem;
-    font-size: 1.125rem;
-    font-weight: 700;
-  }
-  .news li {
-    display: grid;
-    grid-template-columns: 4.5rem 1fr;
-    gap: 0.75rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--rule);
-    color: var(--dim);
-    font-size: 0.875rem;
-    line-height: 1.55;
-  }
-  .news li:last-child {
-    border-bottom: 0;
-  }
-  .date {
-    color: var(--acc);
-    font-size: 0.813rem;
-    font-weight: 600;
-  }
-
-  @media (max-width: 48rem) {
+  /* 좁은 화면: 사진 옆에 이름을 붙여 글이 빨리 보이게 */
+  @media (max-width: 52rem) {
+    .profile {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
     img,
     .initials {
-      width: 9rem;
-      height: 9rem;
+      width: 4.5rem;
+      height: 4.5rem;
     }
     .initials {
-      font-size: 2.75rem;
+      font-size: 1.375rem;
+    }
+    .bio,
+    .social {
+      grid-column: 1 / -1;
     }
   }
 </style>

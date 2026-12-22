@@ -5,8 +5,7 @@ import ThemeToggle from './ThemeToggle.astro';
 const path = Astro.url.pathname;
 
 function isCurrent(href: string): boolean {
-  // '/#work' 같은 홈 안의 앵커는 현재 페이지로 치지 않습니다.
-  return !href.includes('#') && path.startsWith(href);
+  return path.startsWith(href);
 }
 ---
 

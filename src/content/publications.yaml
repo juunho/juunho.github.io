@@ -1,21 +1,16 @@
 # 논문. 어드민(/admin/ → 논문)에서 고칠 수 있습니다. 적은 순서대로 나옵니다.
 #
-#   me     authors 안의 본인 이름. 굵게 표시됩니다
-#   links  DOI, PDF 등. 비워도 됩니다
+# About 페이지에 실립니다. links 의 첫 주소가 제목에 걸립니다. 비워도 됩니다.
 
 publications:
   - title: "Which Spoilers Help or Hurt?: Effects of Spoiler Reviews on Box Office Revenue"
     authors: Bae, J., Shin, W., & Kim, H. W.
-    me: Bae, J.
     venue: Asia Pacific Journal of Information Systems, 35(3), 511–539, 2025
-    tags: [Text Mining, Online Reviews]
     links: []
 
   - title: "TeGCN: Transformer-embedded Graph Neural Network for Thin-filer default prediction"
     authors: 김성수, 배준호, 이주현, 정희주, 김희웅
-    me: 배준호
     venue: Journal of Intelligence and Information Systems, 29(3), 419–437, 2023
-    tags: [Graph Neural Networks, Credit Scoring]
     links:
       - label: DOI
         href: https://doi.org/10.13088/jiis.2023.29.3.419

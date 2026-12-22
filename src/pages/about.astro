@@ -1,5 +1,5 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getSiteCopy } from '../lib/site';
 
@@ -9,6 +9,9 @@ if (!page) {
   throw new Error('src/content/pages/about.md 가 없습니다.');
 }
 const { Content } = await render(page);
+const publications = (await getCollection('publications')).sort((a, b) =>
+  a.id.localeCompare(b.id),
+);
 ---
 
 <Base title={page.data.title} description={copy.description}>
@@ -19,6 +22,33 @@ const { Content } = await render(page);
 
     <div class="prose">
       <Content />
+
+      {
+        publications.length > 0 && (
+          <>
+            <h2>Publications</h2>
+            <ul>
+              {publications.map(({ data }) => (
+                <li>
+                  {data.links[0] ? (
+                    <a
+                      href={data.links[0].href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {data.title}
+                    </a>
+                  ) : (
+                    <strong>{data.title}</strong>
+                  )}
+                  <br />
+                  {data.authors} — <em>{data.venue}</em>
+                </li>
+              ))}
+            </ul>
+          </>
+        )
+      }
 
       <h2>Elsewhere</h2>
       <ul>

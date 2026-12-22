@@ -19,7 +19,7 @@ const external = entries.length - internal;
       <p class="note">
         {count(internal, 'post')} here, {external} elsewhere.{' '}
         <span class="arrow" aria-hidden="true">↗</span> marks a link that
-        leaves this site. <a href="/tags/">Browse by tag</a>
+        leaves this site.
       </p>
     </header>
 
@@ -49,11 +49,7 @@ const external = entries.length - internal;
     max-width: 46ch;
   }
 
-  .arrow,
-  .note a {
+  .arrow {
     color: var(--acc);
-  }
-  .note a:hover {
-    text-decoration: underline;
   }
 </style>

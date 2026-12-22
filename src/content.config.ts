@@ -21,32 +21,6 @@ const posts = defineCollection({
   }),
 });
 
-/** 해온 일. src/content/work/*.md — 본문은 안 쓰고 프론트매터만 씁니다. */
-const work = defineCollection({
-  loader: glob({ base: './src/content/work', pattern: '**/*.md' }),
-  schema: z.object({
-    title: z.string(),
-    /** 오른쪽에 작게 붙는 분류. 예: Retrieval, Training, Serving, Open Source */
-    kind: z.string(),
-    /**
-     * 왼쪽 기간 컬럼에 그대로 출력됩니다. 예: "2025 — 현재"
-     * `period: 2026` 처럼 따옴표 없이 써도 되도록 문자열로 변환합니다.
-     */
-    period: z.coerce.string(),
-    /** 정렬 기준. 큰 값이 위로 옵니다. */
-    order: z.number(),
-    summary: z.string(),
-    stack: z.array(z.string()).default([]),
-    /** 선택. 관련 글이나 레포 링크 한 개. */
-    link: z
-      .object({
-        href: z.string(),
-        label: z.string(),
-      })
-      .optional(),
-  }),
-});
-
 /**
  * 다른 데 쓴 글 (북마크). src/content/links.yaml
  *
@@ -113,12 +87,6 @@ const site = defineCollection({
     description: z.string(),
     /** 프로필 사진 경로(/uploads/…). 비우면 이니셜이 대신 나옵니다. */
     photo: z.string().optional(),
-    /** 홈 소개 옆 "What I work on" 목록. */
-    focus: z.array(z.string()).default([]),
-    /** 홈 왼쪽 News. 적은 순서대로 나옵니다. */
-    news: z
-      .array(z.object({ date: z.coerce.string(), text: z.string() }))
-      .default([]),
     social: z
       .array(z.object({ label: z.string(), href: z.string() }))
       .default([]),
@@ -141,10 +109,7 @@ const publications = defineCollection({
   schema: z.object({
     title: z.string(),
     authors: z.string(),
-    /** authors 안에서 굵게 표시할 본인 이름. */
-    me: z.string().optional(),
     venue: z.string(),
-    tags: z.array(z.string()).default([]),
     links: z
       .array(z.object({ label: z.string(), href: z.string() }))
       .default([]),
@@ -159,4 +124,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, work, links, site, publications, pages };
+export const collections = { posts, links, site, publications, pages };

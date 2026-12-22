@@ -14,9 +14,8 @@ export const SITE = {
 } as const;
 
 export const NAV = [
-  { href: '/#work', label: 'Work' },
-  { href: '/#publications', label: 'Publications' },
   { href: '/writing/', label: 'Writing' },
+  { href: '/tags/', label: 'Tags' },
   { href: '/about/', label: 'About' },
   { href: '/search/', label: 'Search' },
 ] as const;
@@ -41,4 +40,4 @@ export const GISCUS = {
 } as const;
 
 /** 홈에 보여줄 글 개수. */
-export const HOME_WRITING_LIMIT = 5;
+export const HOME_WRITING_LIMIT = 10;
